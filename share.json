@@ -1,0 +1,416 @@
+{
+  "app_version": "1.2.28.3100",
+  "experimental": {
+    "clash_api": {
+      "external_controller": "",
+      "secret": ""
+    },
+    "debug": {
+      "max_threads": null,
+      "panic_on_fault": false,
+      "listen": null
+    },
+    "statistics": {
+      "enabled": false,
+      "data_desensitize": true,
+      "cache_days": 7,
+      "cache_size_limit": null,
+      "path": ""
+    },
+    "cache_file": {
+      "enabled": false,
+      "path": "",
+      "store_fakeip": false,
+      "store_dns": true
+    }
+  },
+  "log": {
+    "disabled": false,
+    "level": "warn",
+    "output": "",
+    "timestamp": true
+  },
+  "ntp": {
+    "enabled": false,
+    "server": "time.apple.com",
+    "server_port": 123,
+    "interval": "12h"
+  },
+  "dns": {
+    "final": "dns_direct_out",
+    "strategy": "ipv4_only",
+    "cache_capacity": 1024,
+    "servers": [
+      {
+        "tag": "local",
+        "type": "local",
+        "domain_resolver": {
+          "server": "dns_resolver_out",
+          "strategy": "ipv4_only"
+        }
+      },
+      {
+        "tag": "dhcp://auto",
+        "type": "dhcp",
+        "domain_resolver": {
+          "server": "dns_resolver_out",
+          "strategy": "ipv4_only"
+        }
+      },
+      {
+        "tag": "udp://8.8.8.8",
+        "type": "udp",
+        "server": "8.8.8.8",
+        "server_port": 53,
+        "domain_resolver": {
+          "server": "dns_resolver_out",
+          "strategy": "ipv4_only"
+        }
+      },
+      {
+        "tag": "udp://8.8.4.4",
+        "type": "udp",
+        "server": "8.8.4.4",
+        "server_port": 53,
+        "domain_resolver": {
+          "server": "dns_resolver_out",
+          "strategy": "ipv4_only"
+        }
+      },
+      {
+        "tag": "https://1.1.1.1/dns-query",
+        "type": "https",
+        "server": "1.1.1.1",
+        "server_port": 443,
+        "domain_resolver": {
+          "server": "dns_resolver_out",
+          "strategy": "ipv4_only"
+        },
+        "path": "/dns-query"
+      },
+      {
+        "tag": "https://8.8.8.8/dns-query",
+        "type": "https",
+        "server": "8.8.8.8",
+        "server_port": 443,
+        "domain_resolver": {
+          "server": "dns_resolver_out",
+          "strategy": "ipv4_only"
+        },
+        "path": "/dns-query"
+      },
+      {
+        "tag": "https://dns.google/dns-query",
+        "type": "https",
+        "server": "dns.google",
+        "server_port": 443,
+        "domain_resolver": {
+          "server": "dns_resolver_out",
+          "strategy": "ipv4_only"
+        },
+        "path": "/dns-query"
+      },
+      {
+        "tag": "detour:https://1.1.1.1/dns-query",
+        "type": "https",
+        "server": "1.1.1.1",
+        "server_port": 443,
+        "detour": "F-DPI",
+        "domain_resolver": {
+          "server": "dns_resolver_out",
+          "strategy": "ipv4_only"
+        },
+        "path": "/dns-query"
+      },
+      {
+        "tag": "detour:https://8.8.8.8/dns-query",
+        "type": "https",
+        "server": "8.8.8.8",
+        "server_port": 443,
+        "detour": "F-DPI",
+        "domain_resolver": {
+          "server": "dns_resolver_out",
+          "strategy": "ipv4_only"
+        },
+        "path": "/dns-query"
+      },
+      {
+        "tag": "detour:https://dns.google/dns-query",
+        "type": "https",
+        "server": "dns.google",
+        "server_port": 443,
+        "detour": "F-DPI",
+        "domain_resolver": {
+          "server": "dns_resolver_out",
+          "strategy": "ipv4_only"
+        },
+        "path": "/dns-query"
+      },
+      {
+        "tag": "dns_hosts_out",
+        "type": "hosts",
+        "predefined": {
+          "dns.google": [
+            "8.8.8.8",
+            "8.8.4.4"
+          ],
+          "one.one.one.one": [
+            "1.1.1.1",
+            "1.0.0.1"
+          ],
+          "cloudflare-dns.com": [
+            "104.16.249.249",
+            "104.16.248.249"
+          ],
+          "dns.alidns.com": [
+            "223.5.5.5",
+            "223.6.6.6"
+          ],
+          "dot.pub": [
+            "1.12.12.12",
+            "120.53.53.53"
+          ],
+          "doh.pub": [
+            "1.12.12.12",
+            "120.53.53.53"
+          ],
+          "dns.quad9.net": [
+            "9.9.9.9",
+            "149.112.112.112"
+          ],
+          "dns.yandex.net": [
+            "77.88.8.8",
+            "77.88.8.1"
+          ]
+        }
+      },
+      {
+        "tag": "dns_block_out",
+        "type": "predefined",
+        "rcode": "NOERROR"
+      },
+      {
+        "tag": "dns_outbound_out",
+        "type": "batch",
+        "servers": [
+          "local",
+          "dhcp://auto",
+          "udp://8.8.8.8",
+          "udp://8.8.4.4"
+        ]
+      },
+      {
+        "tag": "dns_direct_out",
+        "type": "batch",
+        "servers": [
+          "local",
+          "dhcp://auto",
+          "udp://8.8.8.8",
+          "udp://8.8.4.4"
+        ]
+      },
+      {
+        "tag": "dns_proxy_out",
+        "type": "batch",
+        "servers": [
+          "detour:https://1.1.1.1/dns-query",
+          "detour:https://8.8.8.8/dns-query",
+          "detour:https://dns.google/dns-query"
+        ]
+      },
+      {
+        "tag": "dns_resolver_out",
+        "type": "batch",
+        "servers": [
+          "local",
+          "dhcp://auto",
+          "https://1.1.1.1/dns-query",
+          "https://8.8.8.8/dns-query"
+        ]
+      },
+      {
+        "tag": "dns_fakeip_out",
+        "type": "fakeip",
+        "inet4_range": "198.20.0.0/15"
+      }
+    ],
+    "rules": [
+      {
+        "query_type": [
+          0,
+          "A",
+          "AAAA",
+          "NS",
+          "CNAME",
+          "SOA",
+          "PTR",
+          "MX",
+          "TXT",
+          "SRV",
+          "NAPTR",
+          "CAA",
+          "SVCB",
+          "HTTPS",
+          "ANY"
+        ],
+        "invert": true,
+        "action": "reject",
+        "method": "default",
+        "name": "reject[dns]"
+      },
+      {
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "action": "route",
+        "server": "dns_fakeip_out",
+        "rewrite_ttl": 1,
+        "disable_cache": true,
+        "name": "dns_fakeip_out[dns]"
+      }
+    ]
+  },
+  "inbounds": [
+    {
+      "type": "mixed",
+      "tag": "mixed_in_direct",
+      "set_system_proxy": false,
+      "users": null,
+      "listen": "127.0.0.1",
+      "listen_port": 3065
+    },
+    {
+      "type": "mixed",
+      "tag": "mixed_in_proxy",
+      "set_system_proxy": false,
+      "users": null,
+      "listen": "127.0.0.1",
+      "listen_port": 3066
+    },
+    {
+      "type": "mixed",
+      "tag": "mixed_in_rule",
+      "set_system_proxy": false,
+      "users": null,
+      "listen": "127.0.0.1",
+      "listen_port": 3067
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "hysteria2",
+      "tag": "F-DPI-Hysteria2",
+      "server": "78.17.62.186",
+      "server_port": 443,
+      "server_ports": "20000:50000",
+      "hop_interval": "10s",
+      "password": "H7otnwPb8ZEJr7GO8fToD7X5nTyi",
+      "obfs": {
+        "type": "gecko",
+        "password": "uXUFmOuLJGytE8wyEgyU1vMqLMLc"
+      },
+      "tls": {
+        "enabled": true,
+        "server_name": "www.microsoft.com",
+        "insecure": false,
+        "certificate_public_key_sha256": [
+          "ZnmDyrEDuIO/4vqb7RMQ2NXPPMTCsrVyVwXbeSQIYxU="
+        ]
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "F-DPI-Reality",
+      "server": "78.17.62.186",
+      "server_port": 443,
+      "uuid": "7b1a4a6f-a3d4-42c9-b452-9ec6e4c7fa7c",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "coffee-time.site",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "nP8Pz1uHOLHJ67xV-yaNbxmXKfPF3Oj-sCbvROghGgM",
+          "short_id": "2fe703b13a35011f"
+        }
+      }
+    },
+    {
+      "type": "selector",
+      "tag": "F-DPI",
+      "outbounds": [
+        "F-DPI-Hysteria2",
+        "F-DPI-Reality"
+      ],
+      "default": "F-DPI-Hysteria2",
+      "interrupt_exist_connections": false
+    },
+    {
+      "type": "direct",
+      "tag": "direct_out",
+      "domain_resolver": {
+        "server": "dns_direct_out",
+        "strategy": "ipv4_only"
+      }
+    },
+    {
+      "type": "block",
+      "tag": "block_out"
+    }
+  ],
+  "endpoints": [],
+  "route": {
+    "final": "F-DPI",
+    "find_process": false,
+    "auto_detect_interface": false,
+    "default_domain_resolver": {
+      "server": "dns_direct_out",
+      "strategy": "ipv4_only"
+    },
+    "rules": [
+      {
+        "inbound": [
+          "mixed_in_rule"
+        ],
+        "action": "sniff"
+      },
+      {
+        "inbound": [
+          "mixed_in_direct"
+        ],
+        "action": "sniff"
+      },
+      {
+        "inbound": [
+          "mixed_in_proxy"
+        ],
+        "action": "sniff"
+      },
+      {
+        "inbound": [
+          "mixed_in_direct"
+        ],
+        "outbound": "direct_out",
+        "name": "direct[all]"
+      },
+      {
+        "inbound": [
+          "mixed_in_proxy"
+        ],
+        "outbound": "F-DPI",
+        "name": "proxy[all]"
+      },
+      {
+        "ip_is_private": true,
+        "outbound": "direct_out",
+        "name": "ip_is_private"
+      }
+    ],
+    "rule_set": []
+  }
+}
